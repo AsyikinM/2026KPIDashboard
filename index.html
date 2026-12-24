@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>2026 KPI Dashboard – Nurulasyikin</title>
+<style>
+  :root{
+    --green:#013E37; --brown:#66513D; --cream:#FFEEB5; --white:#FFFFFF;
+    --sage:#8FA58B; --track:#DDE3C9; --gold:#FFE45C; --ink:#1B1B1B;
+    --radius:22px; --pad:clamp(16px,4vw,40px);
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+  body{font-family:"Segoe UI",system-ui,-apple-system,Arial,sans-serif;background:var(--cream);color:var(--brown);
+       font-size:clamp(16px,1.1vw + 12px,19px);line-height:1.6}
+  a{color:inherit}
+  .wrap{max-width:1180px;margin:0 auto;padding:0 var(--pad)}
+
+  /* Nav */
+  nav{position:sticky;top:0;z-index:10;background:var(--green);box-shadow:0 2px 8px rgba(0,0,0,.2)}
+  nav .wrap{display:flex;gap:6px;overflow-x:auto;padding-top:10px;padding-bottom:10px;scrollbar-width:thin}
+  nav a{color:#fff;text-decoration:none;font-weight:700;font-size:.9rem;white-space:nowrap;padding:8px 14px;border-radius:999px}
+  nav a:hover,nav a:focus-visible{background:rgba(255,255,255,.18);outline:none}
+
+  /* Hero */
+  header.hero{background:var(--green);color:#fff;padding:clamp(40px,8vw,90px) 0 clamp(48px,9vw,100px);position:relative;overflow:hidden}
+  header.hero::after{content:"";position:absolute;right:-80px;bottom:-80px;width:280px;height:280px;border-radius:50%;
+       border:34px solid rgba(255,238,181,.12)}
+  .eyebrow{display:inline-block;background:var(--cream);color:var(--green);font-weight:800;letter-spacing:.08em;
+       padding:6px 16px;border-radius:999px;font-size:.85rem;text-transform:uppercase}
+  h1{font-size:clamp(2.2rem,7vw,4.4rem);line-height:1.08;margin:18px 0 8px;font-weight:800}
+  h1 span{color:var(--cream)}
+  .hero p{font-size:1.15em;max-width:36em}
+
+  section{padding:clamp(36px,6vw,64px) 0}
+  h2{color:var(--green);font-size:clamp(1.6rem,4.5vw,2.5rem);line-height:1.15;margin-bottom:8px;font-weight:800;text-transform:uppercase}
+  .sub{margin-bottom:28px;font-weight:600}
+  .band{background:var(--green)}
+  .band h2{color:#fff}
+  .band .sub{color:var(--cream)}
+
+  .card{background:var(--white);border-radius:var(--radius);padding:clamp(18px,3vw,30px);box-shadow:0 4px 14px rgba(1,62,55,.10)}
+  .card h3{color:var(--green);font-size:1.15rem;margin-bottom:6px}
+
+  /* Overview */
+  .sales{background:var(--green);color:#fff;border-radius:var(--radius);padding:clamp(20px,4vw,36px)}
+  .sales h3{font-size:clamp(1.15rem,2.4vw,1.5rem);margin-bottom:6px}
+  .hl{background:var(--gold);color:#000;padding:2px 10px;border-radius:6px;font-weight:800;display:inline-block}
+  .bars{margin-top:22px;display:grid;gap:14px}
+  .bar-row{display:grid;grid-template-columns:70px 1fr;align-items:center;gap:12px}
+  .bar-row b{font-size:.95rem}
+  .track{background:rgba(255,255,255,.14);border-radius:10px;height:44px;overflow:hidden}
+  .fill{height:100%;display:flex;align-items:center;justify-content:flex-end;padding:0 14px;font-weight:800;color:#000;white-space:nowrap}
+  .fill.t{background:#F1E9D2;width:98.1%}
+  .fill.a{background:var(--gold);width:100%}
+  .grid2{display:grid;grid-template-columns:1.2fr 1fr;gap:24px;align-items:start}
+  .pill-list{list-style:none;display:grid;gap:12px}
+  .pill-list li{background:var(--white);border-left:8px solid var(--green);border-radius:14px;padding:14px 18px;font-weight:700;color:var(--green)}
+  .kicker{font-weight:800;letter-spacing:.06em;color:var(--brown);margin-bottom:10px;font-size:.95rem}
+  .focus{display:flex;flex-wrap:wrap;gap:10px;margin-top:6px}
+  .chip{background:var(--green);color:#fff;border-radius:999px;padding:8px 18px;font-weight:700}
+
+  /* GUTPROtein */
+  .bul{list-style:none;display:grid;gap:12px;margin-bottom:28px}
+  .bul li{position:relative;padding-left:26px}
+  .bul li::before{content:"";position:absolute;left:4px;top:.62em;width:10px;height:10px;border-radius:50%;background:var(--green)}
+  .bul strong{color:var(--green)}
+  .rings{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;margin-bottom:22px}
+  .ring{text-align:center}
+  .ring .lbl{font-weight:800;color:#000;text-transform:uppercase;font-size:.85rem;line-height:1.3;margin-bottom:10px;min-height:2.6em}
+  .ring svg{width:min(150px,100%);height:auto;display:block;margin:0 auto}
+  .ring text{font-weight:800;fill:#000}
+  .chart-card{display:grid;grid-template-columns:1fr 1fr;gap:24px;align-items:center}
+  .chart-card h3{text-transform:uppercase;color:#000;font-size:1.05rem}
+  .cols{display:flex;align-items:flex-end;justify-content:center;gap:clamp(18px,6vw,60px);height:220px;border-bottom:3px solid #C9C9C9;padding:0 10px}
+  .col{display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%;width:min(110px,36%)}
+  .col .v{font-weight:800;color:#000;margin-bottom:6px}
+  .col .b{width:100%;border-radius:10px 10px 0 0}
+  .col.y25 .b{background:var(--brown);height:21%}
+  .col.y26 .b{background:var(--green);height:86%}
+  .xl{display:flex;justify-content:center;gap:clamp(18px,6vw,60px);padding-top:8px;font-weight:800;color:#000}
+  .xl span{width:min(110px,36%);text-align:center;font-size:.9rem}
+  .badge{display:inline-block;margin-top:14px;background:var(--green);color:#fff;font-weight:800;border-radius:999px;padding:10px 20px}
+
+  /* AM50 */
+  .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+  .stat{background:var(--white);border-radius:120px 120px var(--radius) var(--radius);padding:clamp(28px,4vw,44px) 18px 22px;text-align:center}
+  .stat .k{font-weight:800;color:#000;text-transform:uppercase;font-size:.85rem;letter-spacing:.04em}
+  .stat .n{font-size:clamp(1.8rem,3.6vw,2.6rem);font-weight:800;color:#000;margin:8px 0;line-height:1.1}
+  .stat .d{font-size:.92rem;font-weight:600;color:var(--brown)}
+  .milestone{margin-top:22px;background:var(--green);color:#fff;border-radius:var(--radius);padding:clamp(18px,3vw,30px);
+       display:grid;grid-template-columns:auto 1fr auto;gap:clamp(14px,3vw,36px);align-items:center}
+  .milestone .m1 small{display:block;font-weight:700;letter-spacing:.05em}
+  .milestone .m1 b{font-size:clamp(2rem,5vw,3rem)}
+  .meter{height:22px;border-radius:999px;background:var(--cream)}
+  .abo small{display:block}
+  .abo b{font-size:clamp(1.4rem,3vw,2rem)}
+
+  /* Strengths */
+  .strengths{display:grid;gap:16px}
+  .strength{display:grid;grid-template-columns:56px 1fr;gap:18px;align-items:start}
+  .num{width:56px;height:56px;border-radius:50%;background:var(--green);color:#fff;display:grid;place-items:center;font-weight:800;font-size:1.3rem}
+  .strength h3{font-size:clamp(1.1rem,2.2vw,1.35rem)}
+  .strength p{font-weight:500}
+
+  footer{background:var(--green);color:var(--cream);text-align:center;padding:26px var(--pad);font-weight:600;font-size:.9rem}
+
+  /* Responsive */
+  @media (max-width:900px){
+    .grid2,.chart-card{grid-template-columns:1fr}
+    .rings,.stats{grid-template-columns:repeat(2,1fr)}
+  }
+  @media (max-width:640px){
+    .milestone{grid-template-columns:1fr}
+    .bar-row{grid-template-columns:1fr;gap:4px}
+    .strength{grid-template-columns:44px 1fr;gap:12px}
+    .num{width:44px;height:44px;font-size:1.1rem}
+  }
+  @media (max-width:380px){
+    .rings,.stats{grid-template-columns:1fr}
+  }
+  @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+  :focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+</style>
+</head>
+<body>
+
+<nav aria-label="Sections">
+  <div class="wrap">
+    <a href="#overview">Overview</a>
+    <a href="#gutprotein">GUTPROtein</a>
+    <a href="#am50">AM50 Expo</a>
+    <a href="#strengths">Key Strengths</a>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="wrap">
+    <span class="eyebrow">Nurulasyikin</span>
+    <h1>2026 KPI <span>Dashboard</span></h1>
+    <p>Senior Brand Executive · Performance highlights for 2026</p>
+  </div>
+</header>
+
+<main>
+<!-- OVERVIEW -->
+<section id="overview">
+  <div class="wrap">
+    <h2>Dashboard Overview</h2>
+    <p class="sub">Focus areas: 2026 GUTPROtein Campaign · AM50 Expo</p>
+    <div class="grid2">
+      <div class="sales">
+        <h3><span class="hl">Hit 2026 Nutrilite sales target (60% macro)</span></h3>
+        <div class="bars" role="img" aria-label="NW sales: target RM 584.4 million, actual RM 595.5 million">
+          <div class="bar-row"><b>Target</b><div class="track"><div class="fill t">RM 584.4M</div></div></div>
+          <div class="bar-row"><b>Actual</b><div class="track"><div class="fill a">RM 595.5M</div></div></div>
+        </div>
+      </div>
+      <div>
+        <p class="kicker">KEY STRENGTHS</p>
+        <ul class="pill-list">
+          <li>Leadership &amp; Ownership</li>
+          <li>Problem-Solving &amp; Execution Excellence</li>
+          <li>Strong stakeholder management</li>
+        </ul>
+      </div>
+    </div>
+    <div class="focus" aria-label="Focus areas" style="margin-top:24px">
+      <span class="chip">2026 GUTPROtein Campaign</span>
+      <span class="chip">AM50 Expo</span>
+    </div>
+  </div>
+</section>
+
+<!-- GUTPROTEIN -->
+<section id="gutprotein" class="band" style="background:var(--green)">
+  <div class="wrap">
+    <h2>GUTPROtein Performance</h2>
+    <p class="sub">Jan–Nov 2026</p>
+    <div class="card">
+      <ul class="bul">
+        <li><strong>Jan–Nov: RM 19.4M</strong> (23% NW sales), <strong>+328% vs 2025</strong></li>
+        <li>Total sets sold: <strong>36,341 sets</strong> (130% vs forecast)</li>
+        <li>PY26 penetration: <strong>+7.3% vs PY25</strong></li>
+        <li>Total buyers Jan–YTD 2026: <strong>290K</strong></li>
+        <li>1st-time Nutrition buyers entering via gut or protein showed similar repeat purchase in Nutrition, spending <strong>~50% higher repeat purchase</strong> trend vs other products like immunity, mobility, etc</li>
+        <li>Average repeat purchase for protein <strong>25%–43%</strong>; average % cross with other nutrition products <strong>67%</strong></li>
+      </ul>
+
+      <div class="rings">
+        <div class="ring"><div class="lbl">Sets sold<br>vs forecast</div>
+          <svg viewBox="0 0 120 120" role="img" aria-label="130% vs forecast"><circle cx="60" cy="60" r="48" fill="none" stroke="#013E37" stroke-width="14"/><text x="60" y="68" text-anchor="middle" font-size="24">130%</text></svg></div>
+        <div class="ring"><div class="lbl">Share of<br>NW sales</div>
+          <svg viewBox="0 0 120 120" role="img" aria-label="23% of NW sales"><circle cx="60" cy="60" r="48" fill="none" stroke="#DDE3C9" stroke-width="14"/><circle cx="60" cy="60" r="48" fill="none" stroke="#013E37" stroke-width="14" stroke-dasharray="69.4 301.6" transform="rotate(-90 60 60)"/><text x="60" y="68" text-anchor="middle" font-size="24">23%</text></svg></div>
+        <div class="ring"><div class="lbl">Nutrition<br>cross-purchase</div>
+          <svg viewBox="0 0 120 120" role="img" aria-label="67% nutrition cross-purchase"><circle cx="60" cy="60" r="48" fill="none" stroke="#DDE3C9" stroke-width="14"/><circle cx="60" cy="60" r="48" fill="none" stroke="#66513D" stroke-width="14" stroke-dasharray="202.1 301.6" transform="rotate(-90 60 60)"/><text x="60" y="68" text-anchor="middle" font-size="24">67%</text></svg></div>
+        <div class="ring"><div class="lbl">PY26<br>penetration</div>
+          <svg viewBox="0 0 120 120" role="img" aria-label="+7.3% PY26 penetration"><circle cx="60" cy="60" r="48" fill="none" stroke="#DDE3C9" stroke-width="14"/><circle cx="60" cy="60" r="48" fill="none" stroke="#8FA58B" stroke-width="14" stroke-dasharray="22 301.6" transform="rotate(-90 60 60)"/><text x="60" y="68" text-anchor="middle" font-size="24">+7.3%</text></svg></div>
+      </div>
+
+      <div class="chart-card" style="border-top:2px solid var(--track);padding-top:24px">
+        <div>
+          <h3>GUTPROtein Promo Sales (RM)<br>2025 vs 2026</h3>
+          <span class="badge">328% vs 25 GUTPROtein promo performance</span>
+        </div>
+        <div role="img" aria-label="Bar chart: 2025 promo RM 4.5 million, 2026 promo RM 19.4 million">
+          <div class="cols">
+            <div class="col y25"><div class="v">4.5M</div><div class="b"></div></div>
+            <div class="col y26"><div class="v">19.4M</div><div class="b"></div></div>
+          </div>
+          <div class="xl"><span>2025 Promo</span><span>2026 Promo</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- AM50 -->
+<section id="am50">
+  <div class="wrap">
+    <h2>AM50 Expo Performance</h2>
+    <p class="sub">Special anniversary event</p>
+    <div class="stats">
+      <div class="stat"><div class="k">Turn-up rate</div><div class="n">83%</div><div class="d">8.4K turn-up from 9.3K tickets sold (Experience Zone &amp; Gen W)</div></div>
+      <div class="stat"><div class="k">Satisfaction</div><div class="n">95% / 97%</div><div class="d">Experience Zone / Gen W respectively</div></div>
+      <div class="stat"><div class="k">Expo sales</div><div class="n">RM 8.4M</div><div class="d">10% macro, +126% vs average days</div></div>
+      <div class="stat"><div class="k">Social views</div><div class="n">950K</div><div class="d">AM50 Expo-related posts across social &amp; digital · 6% avg engagement rate</div></div>
+    </div>
+    <div class="milestone">
+      <div class="m1"><small>MILESTONE ADHERENCE</small><b>100%</b></div>
+      <div class="meter" role="img" aria-label="100% milestone adherence"></div>
+      <div class="abo"><small>Partnered with</small><b>250 ABOs</b></div>
+    </div>
+  </div>
+</section>
+
+<!-- STRENGTHS -->
+<section id="strengths" class="band" style="background:var(--green)">
+  <div class="wrap">
+    <h2>Key Strengths</h2>
+    <p class="sub">KPI Performance Review: Contributions Beyond My Core Job Scope</p>
+    <div class="strengths">
+      <div class="card strength"><div class="num">1</div><div><h3>Leadership &amp; Ownership</h3><p>Took on the challenge of leading the AM50 Expo, demonstrating the ability to manage broader responsibilities and drive cross-functional initiatives.</p></div></div>
+      <div class="card strength"><div class="num">2</div><div><h3>Problem-Solving &amp; Execution Excellence</h3><p>Provided critical operational support for the pioneering Scratch &amp; Win portal, helping overcome implementation challenges and enabling the successful launch of an innovative engagement platform.</p></div></div>
+      <div class="card strength"><div class="num">3</div><div><h3>Strong stakeholder management</h3><p>Championed the production of the AM50 anniversary song, encouraging unconventional thinking and contributing to high social media engagement.</p></div></div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>2026 KPI Dashboard · Nurulasyikin Mokhtar</footer>
+</body>
+</html>
